@@ -30,8 +30,14 @@ $(call inherit-product-if-exists, $(DEVICE_PATH)/fox_courbet.mk)
 $(call inherit-product, device/xiaomi/courbet/device.mk)
 
 ## Device identifier. This must come after all inclusions
-PRODUCT_DEVICE := courbet
-PRODUCT_NAME := twrp_courbet
+PRODUCT_DEVICE := $(PRODUCT_RELEASE_NAME)
+PRODUCT_NAME := twrp_$(PRODUCT_RELEASE_NAME)
 PRODUCT_BRAND := Mi
 PRODUCT_MODEL := M2101K9AG
 PRODUCT_MANUFACTURER := Xiaomi
+PRODUCT_SYSTEM_NAME := courbet
+PRODUCT_SYSTEM_DEVICE := courbet
+
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    TARGET_DEVICE=courbet \
+    TARGET_PRODUCT=courbet
