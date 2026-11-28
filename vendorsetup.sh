@@ -57,6 +57,7 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 	export FOX_USE_SPECIFIC_MAGISK_ZIP=$PWD/device/xiaomi/sweet_k6a/addon/Magisk-v27.0.zip
 
 	# Maintainer & Version settings
+	export FOX_BUILD_TYPE="Stable"
 	export OF_MAINTAINER="Bzbb."
 	export FOX_MAINTAINER_PATCH_VERSION='9'
 
