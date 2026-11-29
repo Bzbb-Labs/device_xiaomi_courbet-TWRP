@@ -74,7 +74,15 @@ def patch_recovery(build_dir: pathlib.Path) -> None:
         'Powered by Bzbb.',
     )
 
-    # 2. Drop support-line chatter, keep [Build type]
+    # 2. Omit the [Branch] line from the welcome banner
+    replace_unique(
+        rec / "twrp-functions.cpp",
+        '    gui_print("[Branch]    : %s\\n", OF_CURRENT_BRANCH);\n',
+        '    // [Branch] line omitted\n',
+        '// [Branch] line omitted',
+    )
+
+    # 3. Drop support-line chatter, keep [Build type]
     replace_unique(
         rec / "twrp-functions.cpp",
         '    if (uppercase(FOX_BUILD) == "UNOFFICIAL")\n'
@@ -93,7 +101,7 @@ def patch_recovery(build_dir: pathlib.Path) -> None:
         '// [Support] line omitted',
     )
 
-    # 3. Skip virtual A/B snapshot creation & check at startup
+    # 4. Skip virtual A/B snapshot creation & check at startup
     replace_unique(
         rec / "twrp-functions.cpp",
         '  TWFunc::Welcome_Message();\n',
@@ -103,7 +111,7 @@ def patch_recovery(build_dir: pathlib.Path) -> None:
         'ro.virtual_ab.skip_snapshot_creation',
     )
 
-    # 4. Install custom maintainer avatar in Settings -> About
+    # 5. Install custom maintainer avatar in Settings -> About
     avatar_src = pathlib.Path(__file__).resolve().parent / "maintainer.png"
     avatar_dst = rec / "gui/theme/portrait_hdpi/images/Default/About/maintainer.png"
     if not avatar_src.is_file():
@@ -119,8 +127,8 @@ def patch_recovery(build_dir: pathlib.Path) -> None:
             avatar_dst.write_bytes(avatar_bytes)
             print(f"Installed maintainer avatar: {avatar_dst}")
 
-    # 5. Set the OF dark theme (Night) as the default UI style
-    dark_src = rec / "gui/theme/portrait_hdpi/themes/styles/Night.xml"
+    # 6. Set the OF dark theme (Dark) as the default UI style
+    dark_src = rec / "gui/theme/portrait_hdpi/themes/styles/Dark.xml"
     style_dst = rec / "gui/theme/portrait_hdpi/themes/style.xml"
     if not dark_src.is_file():
         print(f"ERROR: {dark_src} not found", file=sys.stderr)
