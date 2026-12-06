@@ -42,14 +42,14 @@ def replace_unique(
 
 
 def patch_soong(build_dir: pathlib.Path) -> None:
-    anchor = "\tinvocationEnv := make(map[string]string)\n"
+    anchor = '\t\tninjaEnv.Set("TOP", os.Getenv("TOP"))\n'
     patch = (
         anchor
-        + '\tfor _, k := range []string{"GOMEMLIMIT", "GOGC", "GOMAXPROCS"} {\n'
-        + '\t\tif v := os.Getenv(k); v != "" {\n'
-        + "\t\t\tinvocationEnv[k] = v\n"
+        + '\t\tfor _, k := range []string{"GOMEMLIMIT", "GOGC", "GOMAXPROCS"} {\n'
+        + '\t\t\tif v := os.Getenv(k); v != "" {\n'
+        + "\t\t\t\tninjaEnv.Set(k, v)\n"
+        + "\t\t\t}\n"
         + "\t\t}\n"
-        + "\t}\n"
     )
     replace_unique(
         build_dir / "build/soong/ui/build/soong.go",
@@ -119,8 +119,8 @@ def patch_recovery(build_dir: pathlib.Path) -> None:
             avatar_dst.write_bytes(avatar_bytes)
             print(f"Installed maintainer avatar: {avatar_dst}")
 
-    # 5. Set the OF dark theme (Night) as the default UI style
-    dark_src = rec / "gui/theme/portrait_hdpi/themes/styles/Night.xml"
+    # 5. Set the OF dark theme (Dark) as the default UI style
+    dark_src = rec / "gui/theme/portrait_hdpi/themes/styles/Dark.xml"
     style_dst = rec / "gui/theme/portrait_hdpi/themes/style.xml"
     if not dark_src.is_file():
         print(f"ERROR: {dark_src} not found", file=sys.stderr)
